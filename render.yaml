@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sawit-studio
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 60
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: MAX_UPLOAD_MB
+        value: 50
+      - key: OUTPUT_DIR
+        value: /app/output
+      - key: UPLOAD_DIR
+        value: /app/uploads
